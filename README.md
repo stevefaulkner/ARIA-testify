@@ -2,6 +2,8 @@
 
 ARIA Testify Live Monitor is a Windows desktop application for recording accessibility announcements exposed through Windows UI Automation.
 
+[ARIA Testify exe 93.5 MB](https://github.com/stevefaulkner/ARIA-testify/actions/runs/30641918283/artifacts/8797809426)
+
 It listens for:
 
 - UIA `LiveRegionChanged` events, normally used for `aria-live` and roles with implicit live-region semantics;
