@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AriaTestify.Core", "src\AriaTestify.Core\AriaTestify.Core.csproj", "{8C266190-BBDD-4D73-8F60-CCB5012837CC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AriaTestify.LiveMonitor", "src\AriaTestify.LiveMonitor\AriaTestify.LiveMonitor.csproj", "{F61BDDFC-E7C7-42D3-A803-76CD63DDF2AF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AriaTestify.BrowserBridge", "src\AriaTestify.BrowserBridge\AriaTestify.BrowserBridge.csproj", "{623DB14B-81E8-4458-A8D3-4DCE63837268}"
+EndProject
+Global
+  GlobalSection(SolutionConfigurationPlatforms) = preSolution
+    Debug|Any CPU = Debug|Any CPU
+    Release|Any CPU = Release|Any CPU
+  EndGlobalSection
+  GlobalSection(ProjectConfigurationPlatforms) = postSolution
+    {8C266190-BBDD-4D73-8F60-CCB5012837CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+    {8C266190-BBDD-4D73-8F60-CCB5012837CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+    {8C266190-BBDD-4D73-8F60-CCB5012837CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+    {8C266190-BBDD-4D73-8F60-CCB5012837CC}.Release|Any CPU.Build.0 = Release|Any CPU
+    {F61BDDFC-E7C7-42D3-A803-76CD63DDF2AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+    {F61BDDFC-E7C7-42D3-A803-76CD63DDF2AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+    {F61BDDFC-E7C7-42D3-A803-76CD63DDF2AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+    {F61BDDFC-E7C7-42D3-A803-76CD63DDF2AF}.Release|Any CPU.Build.0 = Release|Any CPU
+    {623DB14B-81E8-4458-A8D3-4DCE63837268}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+    {623DB14B-81E8-4458-A8D3-4DCE63837268}.Debug|Any CPU.Build.0 = Debug|Any CPU
+    {623DB14B-81E8-4458-A8D3-4DCE63837268}.Release|Any CPU.ActiveCfg = Release|Any CPU
+    {623DB14B-81E8-4458-A8D3-4DCE63837268}.Release|Any CPU.Build.0 = Release|Any CPU
+  EndGlobalSection
+EndGlobal

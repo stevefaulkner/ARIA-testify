@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARIA Testify companion status</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <h1>ARIA Testify companion</h1>
+    <dl>
+      <dt>Extension</dt><dd id="version">Checking…</dd>
+      <dt>Last browser stage</dt><dd id="stage">Checking…</dd>
+      <dt>Desktop delivery</dt><dd id="desktop">Checking…</dd>
+      <dt>Last page</dt><dd id="url">None</dd>
+      <dt>Last update</dt><dd id="updated">None</dd>
+      <dt>Error</dt><dd id="error">None</dd>
+    </dl>
+    <p id="guidance">Reload the test page after loading or reloading the extension. Use the local HTTP test server, or enable “Allow access to file URLs” for this extension.</p>
+    <button id="refresh" type="button">Refresh status</button>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

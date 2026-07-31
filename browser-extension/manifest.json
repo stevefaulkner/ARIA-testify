@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "ARIA Testify browser companion",
+  "version": "0.2.10",
+  "description": "Adds DOM method, source and trigger information to ARIA Testify Live Monitor.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwvmBLj4Ua2Q7E+2DTiEp9Ra6+mSf6pd5nr6RuUKVDOqikCRinYZTi3lW8Ur7bK+Vc/yd4J2O3tl0I8LmO6+NkhprrQMztb0LE7YEjwU4aQDrrAuTsdJiH1tE6My2AJg5GH42W0Bke2kwSs0GI/lgS3p7DwSneQT38wZhg7t6HkNT8N/X6u3rhh0CiHsQf6gWO4oM/eNn7zsd/iayMR6EIMhp2fIC5VHciZIc+Y6UV7CH7CS+BUKLRmu2uaRiqQTFoX715qs/ENESNIqY9d/Jvbph21o1U38FhoD1WYCk5KKRcRGew6/L9hjU54FgA92nLt2pCu4NMufRRy38T65m/QIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "page-observer.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content-script.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "ISOLATED"
+    }
+  ],
+  "action": {
+    "default_title": "ARIA Testify browser companion",
+    "default_popup": "popup.html"
+  }
+}

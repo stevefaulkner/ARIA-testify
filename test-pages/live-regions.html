@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARIA Testify live announcement test page</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { max-width: 72rem; margin: 0 auto; padding: 1.25rem; line-height: 1.5; }
+    h1, h2 { line-height: 1.2; }
+    .tests { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
+    section { border: 1px solid CanvasText; border-radius: .4rem; padding: 1rem; }
+    button, input { font: inherit; padding: .45rem .65rem; margin: .2rem .2rem .2rem 0; }
+    .region { min-height: 1.5em; border-inline-start: .3rem solid currentColor; padding-inline-start: .6rem; margin-block-start: .7rem; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ARIA Testify live announcement test page</h1>
+    <p>Start ARIA Testify Live Monitor, install the browser companion, then activate the controls. The programmatic timer has no user-event trigger. The <code>off</code> examples should normally produce no captured UIA announcement.</p>
+    <p id="companion-check">Checking whether the browser companion was injected…</p>
+
+    <div class="tests">
+      <section>
+        <h2>Explicit <code>aria-live</code></h2>
+        <button id="polite-button" type="button">Add polite message</button>
+        <button id="assertive-button" type="button">Add assertive message</button>
+        <div id="polite-region" class="region" aria-live="polite"></div>
+        <div id="assertive-region" class="region" aria-live="assertive"></div>
+      </section>
+
+      <section>
+        <h2>Implicit ARIA live roles</h2>
+        <button id="status-button" type="button">Update status</button>
+        <button id="alert-button" type="button">Raise alert</button>
+        <button id="log-button" type="button">Append log item</button>
+        <div id="status-region" class="region" role="status"></div>
+        <div id="alert-region" class="region" role="alert"></div>
+        <div id="log-region" class="region" role="log"></div>
+      </section>
+
+      <section>
+        <h2>HTML <code>&lt;output&gt;</code></h2>
+        <label for="quantity">Quantity</label>
+        <input id="quantity" type="number" min="0" value="1">
+        <button id="output-button" type="button">Calculate output</button>
+        <output id="result-output" class="region" for="quantity"></output>
+      </section>
+
+      <section>
+        <h2><code>ariaNotify()</code></h2>
+        <p id="notify-support"></p>
+        <button id="notify-normal" type="button">Document notification: normal</button>
+        <button id="notify-high" type="button">Element notification: high</button>
+        <div id="notify-source" tabindex="-1">Element notification source</div>
+      </section>
+
+      <section>
+        <h2>Programmatic trigger</h2>
+        <button id="timer-button" type="button">Schedule message after 6 seconds</button>
+        <div id="timer-result" class="region" aria-live="polite"></div>
+      </section>
+
+      <section>
+        <h2>Implicit live setting <code>off</code></h2>
+        <button id="off-button" type="button">Change timer and marquee</button>
+        <div id="timer-role" class="region" role="timer"></div>
+        <div id="marquee-role" class="region" role="marquee"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    "use strict";
+    let sequence = 0;
+    const next = (label) => `${label} ${++sequence}`;
+    const text = (id, value) => { document.getElementById(id).textContent = value; };
+
+    function updateCompanionCheck() {
+      const observerVersion = document.documentElement.getAttribute("data-aria-testify-observer");
+      const relayVersion = document.documentElement.getAttribute("data-aria-testify-relay");
+      text("companion-check", observerVersion && relayVersion
+        ? `Browser companion injected: page observer ${observerVersion}; extension relay ${relayVersion}. Check the extension popup for desktop delivery.`
+        : "Browser companion not detected on this page. Reload after loading the extension. For file URLs, enable Allow access to file URLs, or use the local HTTP server.");
+    }
+    updateCompanionCheck();
+    setTimeout(updateCompanionCheck, 500);
+
+    document.getElementById("polite-button").addEventListener("click", () => {
+      text("polite-region", next("Polite message"));
+    });
+    document.getElementById("assertive-button").addEventListener("click", () => {
+      text("assertive-region", next("Assertive message"));
+    });
+    document.getElementById("status-button").addEventListener("click", () => {
+      text("status-region", next("Status updated"));
+    });
+    document.getElementById("alert-button").addEventListener("click", () => {
+      text("alert-region", next("Alert raised"));
+    });
+    document.getElementById("log-button").addEventListener("click", () => {
+      const item = document.createElement("div");
+      item.textContent = next("Log entry");
+      document.getElementById("log-region").append(item);
+    });
+    document.getElementById("output-button").addEventListener("click", () => {
+      const quantity = Number(document.getElementById("quantity").value || 0);
+      text("result-output", `Total: £${(quantity * 12.5).toFixed(2)}`);
+    });
+
+    const notifySupported = typeof document.ariaNotify === "function";
+    text("notify-support", notifySupported
+      ? "ariaNotify() is available in this browser."
+      : "ariaNotify() is not available in this browser or configuration.");
+    document.getElementById("notify-normal").disabled = !notifySupported;
+    document.getElementById("notify-high").disabled = !notifySupported;
+    document.getElementById("notify-normal").addEventListener("click", () => {
+      document.ariaNotify(next("Normal document notification"), { priority: "normal" });
+    });
+    document.getElementById("notify-high").addEventListener("click", () => {
+      const source = document.getElementById("notify-source");
+      if (typeof source.ariaNotify === "function") {
+        source.ariaNotify(next("High element notification"), { priority: "high" });
+      }
+      else {
+        document.ariaNotify(next("High document notification"), { priority: "high" });
+      }
+    });
+
+    document.getElementById("timer-button").addEventListener("click", () => {
+      text("timer-result", "Message scheduled.");
+      setTimeout(() => text("timer-result", next("Programmatic delayed message")), 6000);
+    });
+    document.getElementById("off-button").addEventListener("click", () => {
+      text("timer-role", next("Timer role changed"));
+      text("marquee-role", next("Marquee role changed"));
+    });
+  </script>
+</body>
+</html>

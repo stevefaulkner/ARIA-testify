@@ -1,0 +1,31 @@
+name: Build Windows package
+
+on:
+  workflow_dispatch:
+    inputs:
+      runtime:
+        description: Windows runtime
+        required: true
+        default: win-x64
+        type: choice
+        options:
+          - win-x64
+          - win-arm64
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build package
+        shell: pwsh
+        run: ./scripts/Build.ps1 -Runtime "${{ inputs.runtime }}"
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ARIA-Testify-Live-Monitor-${{ inputs.runtime }}
+          path: dist/*.zip
+          if-no-files-found: error

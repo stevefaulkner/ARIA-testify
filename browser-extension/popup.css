@@ -1,0 +1,17 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+}
+body {
+  margin: 0;
+  min-width: 22rem;
+  background: Canvas;
+  color: CanvasText;
+}
+main { padding: 1rem; }
+h1 { margin-block: 0 1rem; font-size: 1.2rem; }
+dl { display: grid; grid-template-columns: 8rem 1fr; gap: .45rem .75rem; margin: 0; }
+dt { font-weight: 600; }
+dd { margin: 0; overflow-wrap: anywhere; }
+p { max-width: 40rem; }
+button { font: inherit; padding: .45rem .75rem; }
